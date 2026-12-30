@@ -1,0 +1,9 @@
+{
+  "name": "Telebirr",
+  "short_name": "Telebirr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f6f8",
+  "theme_color": "#78c22c"
+}

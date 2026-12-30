@@ -1,10 +1,19 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Telebirr Clone — Exact Fit</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#78c22c" />
+  <link rel="manifest" href="./manifest.json" />
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js"));
+    }
+  </script>
+  <title>Telebirr</title>
   <style>
     * {
       box-sizing: border-box;
@@ -17,31 +26,26 @@
     html, body {
       width: 100%;
       height: 100dvh;
-      margin: 0;
       background: #f5f6f8;
       overflow: hidden;
     }
 
-    /* Full-screen edge-to-edge wrapper */
     .viewport-wrap {
       width: 100%;
       height: 100dvh;
-      margin: 0;
+      display: flex;
+      flex-direction: column;
       background: #f5f6f8;
-      overflow: hidden;
     }
 
-    /* Full-screen phone frame with no fixed scaling or shadow */
     .phone-frame {
       width: 100%;
       height: 100%;
-      max-width: none;
-      background: #f5f6f8;
+      background: #ffffff;
       position: relative;
       overflow: hidden;
-      box-shadow: none;
-      transform: none !important;
-      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
     }
 
     .screen {
@@ -49,6 +53,8 @@
       width: 100%;
       height: 100%;
       flex-direction: column;
+      overflow-y: auto;
+      overflow-x: hidden;
     }
 
     .screen.active {
@@ -65,9 +71,8 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      height: auto;
+      padding: calc(env(safe-area-inset-top, 0px) + 6px) 12px 6px 12px;
       min-height: 45px;
-      padding: calc(env(safe-area-inset-top, 0px) + 6px) 12px 6px 52px;
       flex-shrink: 0;
     }
 
@@ -277,8 +282,8 @@
     .services-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 10px 8px;
-      padding: 12px 10px 10px;
+      gap: 8px 7px;
+      padding: 12px 9px 7px;
       background: #f5f6f8;
       flex: 1;
       align-content: start;
@@ -431,7 +436,7 @@
     }
 
     .scan-qr-wrap {
-      padding: 2px 36px 8px;
+      padding: 6px 36px 12px;
       background: #f5f6f8;
       flex-shrink: 0;
     }
@@ -458,9 +463,9 @@
     }
 
     .floating-pin {
-      position: absolute;
+      position: fixed;
       right: 9px;
-      bottom: 30px;
+      bottom: calc(env(safe-area-inset-bottom, 0px) + 52px);
       width: 32px;
       height: 32px;
       border-radius: 50%;
@@ -482,9 +487,9 @@
       color: #fff;
       display: grid;
       grid-template-columns: repeat(5, 1fr);
-      padding: 4px 0;
+      padding: 4px 0 calc(env(safe-area-inset-bottom, 0px) + 4px);
       text-align: center;
-      height: 46px;
+      min-height: 46px;
       flex-shrink: 0;
     }
 
@@ -539,7 +544,7 @@
       height: 100%;
       display: none;
       flex-direction: column;
-      padding-bottom: 22px;
+      padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 22px);
     }
 
     #receipt-screen.active {
@@ -550,7 +555,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 24px 24px 0;
+      padding: calc(env(safe-area-inset-top, 0px) + 24px) 24px 0;
       color: #82c341;
       font-weight: 400;
       font-size: 16px;
@@ -1328,7 +1333,6 @@
   <script>
     const homeScreen = document.getElementById("home-screen");
     const receiptScreen = document.getElementById("receipt-screen");
-    const phoneFrame = document.getElementById("phoneFrame");
 
     function openReceipt() {
       homeScreen.classList.remove("active");
@@ -1342,4 +1346,3 @@
   </script>
 </body>
 </html>
-```
